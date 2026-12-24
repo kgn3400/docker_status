@@ -160,6 +160,15 @@ async def validate_docker_sensor_edit(
     # In this case, we want to add a sub-item so we update the options directly.
     idx: int = handler.flow_state["_idx"]
     handler.options[CONF_SENSORS][idx].update(user_input)
+
+    # Optional fields left empty are not submitted, so remove any stored value.
+    for key in (
+        CONF_DOCKER_TLS_CA_CERT,
+        CONF_DOCKER_TLS_CLIENT_CERT,
+        CONF_DOCKER_TLS_CLIENT_KEY,
+    ):
+        if not user_input.get(key):
+            handler.options[CONF_SENSORS][idx].pop(key, None)
     return {}
 
 
