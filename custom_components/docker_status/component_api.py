@@ -16,6 +16,7 @@ from homeassistant.core import HomeAssistant, ServiceCall
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator
 
+from .docker_client import create_docker_client_from_config
 from .const import (
     BINARY_SENSOR_CONNECTED,
     CONF_DOCKER_ENGINE_URL,
@@ -44,10 +45,16 @@ from .hass_util import async_hass_add_executor_job
 class DockerData:
     """Docker data."""
 
-    def __init__(self, sensor_name: str, engine_url: str) -> None:
+    def __init__(
+        self,
+        sensor_name: str,
+        engine_url: str,
+        tls_config: dict[str, Any] | None = None,
+    ) -> None:
         """Docker data."""
         self.sensor_name: str = sensor_name
         self.engine_url: str = engine_url
+        self.tls_config: dict[str, Any] = tls_config or {}
         # self.connection_error: bool = False
 
         self.client: docker.DockerClient
@@ -120,6 +127,7 @@ class ComponentApi:
             tmp_data = DockerData(
                 sensor.get(CONF_DOCKER_ENV_SENSOR_NAME),
                 sensor.get(CONF_DOCKER_ENGINE_URL),
+                sensor,
             )
 
             tmp_data.values[SENSOR_CONTAINERS_CPU_PERCENT] = 0.0
@@ -130,7 +138,9 @@ class ComponentApi:
             tmp_data.values[BINARY_SENSOR_CONNECTED] = True
 
             try:
-                tmp_data.client = await self.docker_client(tmp_data.engine_url)
+                tmp_data.client = await self.docker_client(
+                    tmp_data.engine_url, tmp_data.tls_config
+                )
 
             except docker_errors.DockerException:
                 LOGGER.error(
@@ -190,7 +200,9 @@ class ComponentApi:
         for env_sensor in self.env_sensors.values():
             if not env_sensor.values[BINARY_SENSOR_CONNECTED]:
                 try:
-                    env_sensor.client = await self.docker_client(env_sensor.engine_url)
+                    env_sensor.client = await self.docker_client(
+                        env_sensor.engine_url, env_sensor.tls_config
+                    )
 
                 except docker_errors.DockerException:
                     LOGGER.error(
@@ -398,10 +410,11 @@ class ComponentApi:
 
     # ------------------------------------------------------------------
     @async_hass_add_executor_job()
-    def docker_client(self, base_url: str) -> Any:
+    def docker_client(
+        self, base_url: str, tls_config: dict[str, Any] | None = None
+    ) -> Any:
         """Get docker client."""
-
-        return docker.DockerClient(base_url)
+        return create_docker_client_from_config(base_url, tls_config or {})
 
     # ------------------------------------------------------------------
     def get_value(
