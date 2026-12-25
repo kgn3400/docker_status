@@ -18,11 +18,19 @@
         "data": {
           "docker_env_sensor_name": "Docker environment sensor name",
           "docker_engine_url": "Url",
-          "check_for_images_updates": "Check for images updates"
+          "check_for_images_updates": "Check for images updates",
+          "docker_tls_ca_cert": "CA certificate path",
+          "docker_tls_client_cert": "Client certificate path",
+          "docker_tls_client_key": "Client key path",
+          "docker_tls_verify": "Verify TLS server certificate"
         },
         "data_description": {
           "docker_env_sensor_name": "Friendly name of environment sensor",
-          "docker_engine_url": "Docker engine url"
+          "docker_engine_url": "Docker engine url",
+          "docker_tls_ca_cert": "Optional. Path to the CA certificate (ca.pem) used to verify the Docker host",
+          "docker_tls_client_cert": "Optional. Path to the client certificate (cert.pem) for TLS client authentication",
+          "docker_tls_client_key": "Optional. Path to the client private key (key.pem). Required with a client certificate",
+          "docker_tls_verify": "Disable only for testing"
         }
       },
       "user": {
@@ -50,22 +58,38 @@
         "data": {
           "docker_env_sensor_name": "Docker environment sensor name",
           "docker_engine_url": "Url",
-          "check_for_images_updates": "Check for images updates"
+          "check_for_images_updates": "Check for images updates",
+          "docker_tls_ca_cert": "CA certificate path",
+          "docker_tls_client_cert": "Client certificate path",
+          "docker_tls_client_key": "Client key path",
+          "docker_tls_verify": "Verify TLS server certificate"
         },
         "data_description": {
           "docker_env_sensor_name": "Friendly name of environment sensor",
-          "docker_engine_url": "Docker engine url"
+          "docker_engine_url": "Docker engine url",
+          "docker_tls_ca_cert": "Optional. Path to the CA certificate (ca.pem) used to verify the Docker host",
+          "docker_tls_client_cert": "Optional. Path to the client certificate (cert.pem) for TLS client authentication",
+          "docker_tls_client_key": "Optional. Path to the client private key (key.pem). Required with a client certificate",
+          "docker_tls_verify": "Disable only for testing"
         }
       },
       "edit_docker_sensor": {
         "data": {
           "docker_env_sensor_name": "Docker environment sensor name",
           "docker_engine_url": "Url",
-          "check_for_images_updates": "Check for images updates"
+          "check_for_images_updates": "Check for images updates",
+          "docker_tls_ca_cert": "CA certificate path",
+          "docker_tls_client_cert": "Client certificate path",
+          "docker_tls_client_key": "Client key path",
+          "docker_tls_verify": "Verify TLS server certificate"
         },
         "data_description": {
           "docker_env_sensor_name": "Friendly name of environment sensor",
-          "docker_engine_url": "Docker engine url"
+          "docker_engine_url": "Docker engine url",
+          "docker_tls_ca_cert": "Optional. Path to the CA certificate (ca.pem) used to verify the Docker host",
+          "docker_tls_client_cert": "Optional. Path to the client certificate (cert.pem) for TLS client authentication",
+          "docker_tls_client_key": "Optional. Path to the client private key (key.pem). Required with a client certificate",
+          "docker_tls_verify": "Disable only for testing"
         }
       },
       "init": {

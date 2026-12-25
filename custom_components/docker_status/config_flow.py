@@ -29,11 +29,16 @@ from homeassistant.helpers.selector import (
 )
 from homeassistant.util.uuid import random_uuid_hex
 
+from .docker_client import create_docker_client_from_config
 from .const import (
     CONF_DOCKER_BASE_NAME,
     CONF_DOCKER_BASE_NAME_USE_IN_SENSOR_NAME,
     CONF_DOCKER_ENGINE_URL,
     CONF_DOCKER_ENV_SENSOR_NAME,
+    CONF_DOCKER_TLS_CA_CERT,
+    CONF_DOCKER_TLS_CLIENT_CERT,
+    CONF_DOCKER_TLS_CLIENT_KEY,
+    CONF_DOCKER_TLS_VERIFY,
     CONF_INDEX,
     CONF_SENSORS,
     DEFAULT_SCAN_INTERVAL,
@@ -63,10 +68,12 @@ async def validate_docker_base_edit(
 
 # ------------------------------------------------------------------
 @async_hass_add_executor_job()
-def validate_docker_url(base_url: str) -> None:
-    """Validate base url input."""
+def validate_docker_url(base_url: str, config: dict[str, Any] | None = None) -> None:
+    """Validate base url and optional TLS input."""
     try:
-        client: docker.DockerClient = docker.DockerClient(base_url)
+        client: docker.DockerClient = create_docker_client_from_config(
+            base_url, config or {}
+        )
         client.close()
 
     except errors.DockerException as exc:
@@ -92,7 +99,7 @@ async def validate_docker_sensor_setup(
     """Validate sensor input."""
     user_input[CONF_UNIQUE_ID] = str(uuid.uuid1())
 
-    await validate_docker_url(user_input[CONF_DOCKER_ENGINE_URL])
+    await validate_docker_url(user_input[CONF_DOCKER_ENGINE_URL], user_input)
 
     sensors: list[dict[str, Any]] = handler.options.setdefault(CONF_SENSORS, [])
     await validate_sensor_name(user_input[CONF_DOCKER_ENV_SENSOR_NAME], sensors)
@@ -142,7 +149,7 @@ async def validate_docker_sensor_edit(
     handler: SchemaCommonFlowHandler, user_input: dict[str, Any]
 ) -> dict[str, Any]:
     """Update edited sensor."""
-    await validate_docker_url(user_input[CONF_DOCKER_ENGINE_URL])
+    await validate_docker_url(user_input[CONF_DOCKER_ENGINE_URL], user_input)
 
     # sensors: list[dict[str, Any]] = handler.options.setdefault(CONF_SENSORS, [])
     # await validate_sensor_name(user_input[CONF_DOCKER_ENV_SENSOR_NAME], sensors)
@@ -153,6 +160,15 @@ async def validate_docker_sensor_edit(
     # In this case, we want to add a sub-item so we update the options directly.
     idx: int = handler.flow_state["_idx"]
     handler.options[CONF_SENSORS][idx].update(user_input)
+
+    # Optional fields left empty are not submitted, so remove any stored value.
+    for key in (
+        CONF_DOCKER_TLS_CA_CERT,
+        CONF_DOCKER_TLS_CLIENT_CERT,
+        CONF_DOCKER_TLS_CLIENT_KEY,
+    ):
+        if not user_input.get(key):
+            handler.options[CONF_SENSORS][idx].pop(key, None)
     return {}
 
 
@@ -223,6 +239,10 @@ DOCKER_BASE_SETUP = {
 
 DOCKER_SENSOR_SETUP = {
     vol.Required(CONF_DOCKER_ENGINE_URL): TextSelector(),
+    vol.Optional(CONF_DOCKER_TLS_CA_CERT): TextSelector(),
+    vol.Optional(CONF_DOCKER_TLS_CLIENT_CERT): TextSelector(),
+    vol.Optional(CONF_DOCKER_TLS_CLIENT_KEY): TextSelector(),
+    vol.Optional(CONF_DOCKER_TLS_VERIFY, default=True): BooleanSelector(),
 }
 
 

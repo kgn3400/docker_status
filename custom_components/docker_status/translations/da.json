@@ -18,11 +18,19 @@
         "data": {
           "docker_env_sensor_name": "Docker-miljøsensornavn",
           "docker_engine_url": "Url",
-          "check_for_images_updates": "Tjek for opdateringer af image"
+          "check_for_images_updates": "Tjek for opdateringer af image",
+          "docker_tls_ca_cert": "Sti til CA-certifikat",
+          "docker_tls_client_cert": "Sti til klientcertifikat",
+          "docker_tls_client_key": "Sti til klientnøgle",
+          "docker_tls_verify": "Verificer TLS-servercertifikat"
         },
         "data_description": {
           "docker_env_sensor_name": "Venligt navn på miljøsensor",
-          "docker_engine_url": "Docker-motor url"
+          "docker_engine_url": "Docker-motor url",
+          "docker_tls_ca_cert": "Valgfri. Sti til CA-certifikatet (ca.pem) der bruges til at verificere Docker-værten",
+          "docker_tls_client_cert": "Valgfri. Sti til klientcertifikatet (cert.pem) til TLS-klientgodkendelse",
+          "docker_tls_client_key": "Valgfri. Sti til den private klientnøgle (key.pem). Påkrævet sammen med et klientcertifikat",
+          "docker_tls_verify": "Deaktiver kun til test"
         }
       },
       "user": {
@@ -50,22 +58,38 @@
         "data": {
           "docker_env_sensor_name": "Docker-miljøsensornavn",
           "docker_engine_url": "Url",
-          "check_for_images_updates": "Tjek for opdateringer af image"
+          "check_for_images_updates": "Tjek for opdateringer af image",
+          "docker_tls_ca_cert": "Sti til CA-certifikat",
+          "docker_tls_client_cert": "Sti til klientcertifikat",
+          "docker_tls_client_key": "Sti til klientnøgle",
+          "docker_tls_verify": "Verificer TLS-servercertifikat"
         },
         "data_description": {
           "docker_env_sensor_name": "Venligt navn på miljøsensor",
-          "docker_engine_url": "Docker-motor url"
+          "docker_engine_url": "Docker-motor url",
+          "docker_tls_ca_cert": "Valgfri. Sti til CA-certifikatet (ca.pem) der bruges til at verificere Docker-værten",
+          "docker_tls_client_cert": "Valgfri. Sti til klientcertifikatet (cert.pem) til TLS-klientgodkendelse",
+          "docker_tls_client_key": "Valgfri. Sti til den private klientnøgle (key.pem). Påkrævet sammen med et klientcertifikat",
+          "docker_tls_verify": "Deaktiver kun til test"
         }
       },
       "edit_docker_sensor": {
         "data": {
           "docker_env_sensor_name": "Docker-miljøsensornavn",
           "docker_engine_url": "Url",
-          "check_for_images_updates": "Tjek for opdateringer af image"
+          "check_for_images_updates": "Tjek for opdateringer af image",
+          "docker_tls_ca_cert": "Sti til CA-certifikat",
+          "docker_tls_client_cert": "Sti til klientcertifikat",
+          "docker_tls_client_key": "Sti til klientnøgle",
+          "docker_tls_verify": "Verificer TLS-servercertifikat"
         },
         "data_description": {
           "docker_env_sensor_name": "Venligt navn på miljøsensor",
-          "docker_engine_url": "Docker-motor url"
+          "docker_engine_url": "Docker-motor url",
+          "docker_tls_ca_cert": "Valgfri. Sti til CA-certifikatet (ca.pem) der bruges til at verificere Docker-værten",
+          "docker_tls_client_cert": "Valgfri. Sti til klientcertifikatet (cert.pem) til TLS-klientgodkendelse",
+          "docker_tls_client_key": "Valgfri. Sti til den private klientnøgle (key.pem). Påkrævet sammen med et klientcertifikat",
+          "docker_tls_verify": "Deaktiver kun til test"
         }
       },
       "init": {
